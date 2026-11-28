@@ -10,11 +10,14 @@
     programs = {
       steam = {
         enable = true;
-        # Disable CEF GPU compositing so Steam's webviews don't render black or
-        # glitch on Linux, especially under niri/xwayland-satellite or NVIDIA.
-        package = pkgs.steam.override {
-          extraArgs = "-cef-disable-gpu-compositing";
-        };
+        package = lib.mkIf (config.my.desktop.environment == "niri") (
+          # niri only: disable CEF GPU compositing so Steam's webviews don't render
+          # black or glitch under xwayland-satellite. It makes the UI laggy, so
+          # other desktops keep the default package.
+          pkgs.steam.override {
+            extraArgs = "-cef-disable-gpu-compositing";
+          }
+        );
         gamescopeSession.enable = true;
         extraCompatPackages = with pkgs; [
           proton-ge-bin
@@ -22,10 +25,5 @@
       };
       gamemode.enable = true;
     };
-
-    # Packages prefixed with `unstable.` come from the unstable overlay.
-    environment.systemPackages = with pkgs; [
-      unstable.deadlock-mod-manager-cef
-    ];
   };
 }
