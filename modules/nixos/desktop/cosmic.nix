@@ -30,8 +30,7 @@ in {
     services.displayManager.cosmic-greeter.enable = true;
 
     environment.cosmic.excludePackages = with pkgs; [
-      # Ghostty is the terminal (packages.nix).
-      cosmic-term
+      cosmic-term # Ghostty is the default terminal
     ];
 
     environment.systemPackages = with pkgs; [
