@@ -17,6 +17,9 @@
           then pkgs.unstable.llama-cpp-cuda
           else pkgs.unstable.llama-cpp;
         settings = {
+          # TODO: Remove once 9931 is the default port
+          port = 9931;
+
           # GPU offload is deliberately not configured (no n-gpu-layers). With it
           # unset, --fit (on by default) checks free VRAM at load time and places
           # any layers that don't fit in system RAM instead of failing to load.
