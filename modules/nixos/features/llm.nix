@@ -33,7 +33,7 @@
 
           # Context window in tokens. Fixed so --fit offloads layers to RAM
           # rather than shrinking the context when VRAM is tight
-          ctx-size = 24576;
+          ctx-size = 32768;
           # Store the KV cache as 8-bit instead of 16-bit, roughly halving its
           # memory use with negligible quality loss. A quantized V cache
           # requires flash attention, which is enabled automatically (-fa auto)
