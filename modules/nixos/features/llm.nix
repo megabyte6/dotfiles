@@ -17,18 +17,14 @@
           then pkgs.unstable.llama-cpp-cuda
           else pkgs.unstable.llama-cpp;
         settings = {
-          port = 8033;
-          models-dir = "/srv/llama-cpp/models/";
-
           # GPU offload is deliberately not configured (no n-gpu-layers). With it
           # unset, --fit (on by default) checks free VRAM at load time and places
           # any layers that don't fit in system RAM instead of failing to load.
 
-          # Keep at most two models loaded; requesting a third unloads the least
-          # recently used one first (default is 4, which can exhaust VRAM)
+          # Keep at most two models loaded (LRU eviction); the default of 4 can
+          # exhaust VRAM
           models-max = 2;
-          # Unload the model after 10 minutes without requests to free VRAM;
-          # it is reloaded automatically on the next request
+          # Free VRAM after 10 idle minutes; reloads on the next request
           sleep-idle-seconds = 600;
 
           # Context window in tokens. Fixed so --fit offloads layers to RAM
