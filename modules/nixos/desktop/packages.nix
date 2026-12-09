@@ -19,7 +19,7 @@
         commandLineArgs = "--enable-features=WaylandUnscaledTouchpadScrolling";
       })
       unstable.vscode
-      unstable.jetbrains.idea
+      unstable.intellij-idea
       unstable.proton-authenticator
     ];
   };
