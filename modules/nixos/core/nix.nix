@@ -13,7 +13,7 @@
 
     # Automatic runs are performed by the upgrade service in update.nix
     gc = {
-      options = "--delete-older-than 30d";
+      options = "--delete-older-than 14d";
     };
   };
 
