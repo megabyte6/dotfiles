@@ -38,6 +38,10 @@
           # requires flash attention, which is enabled automatically (-fa auto)
           cache-type-k = "q8_0";
           cache-type-v = "q8_0";
+
+          # Enable MCP (Model Context Protocol) proxy to connect the LLM UI
+          # to MCP servers (e.g., for tool use, file access, etc.)
+          ui-mcp-proxy = true;
         };
       };
     };
