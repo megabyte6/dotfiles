@@ -27,8 +27,8 @@
           # Keep at most two models loaded (LRU eviction); the default of 4 can
           # exhaust VRAM
           models-max = 2;
-          # Free VRAM after 10 idle minutes; reloads on the next request
-          sleep-idle-seconds = 600;
+          # Free VRAM after 30 minutes idle; reloads on the next request
+          sleep-idle-seconds = 1800;
 
           # Context window in tokens. Fixed so --fit offloads layers to RAM
           # rather than shrinking the context when VRAM is tight
