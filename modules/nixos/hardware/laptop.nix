@@ -22,5 +22,11 @@
       HandleLidSwitch = "suspend-then-hibernate";
       HandleLidSwitchDocked = "suspend";
     };
+
+    # The nightly upgrade wakes the machine and blocks sleep while it runs, so
+    # skip it on battery to avoid building inside a closed bag.
+    systemd.services.nixos-upgrade = lib.mkIf config.my.autoUpgrade.enable {
+      unitConfig.ConditionACPower = true;
+    };
   };
 }
