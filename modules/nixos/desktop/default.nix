@@ -41,17 +41,4 @@ in {
     ./packages.nix
     ./plasma.nix
   ];
-
-  config = lib.mkIf cfg.enable {
-    # lockAll means these can't be changed from GNOME Settings either.
-    programs.dconf.profiles.user.databases = [
-      {
-        lockAll = true;
-        settings = {
-          "org/gnome/desktop/interface".color-scheme = "prefer-dark";
-          "org/gtk/settings/file-chooser".sort-directories-first = true;
-        };
-      }
-    ];
-  };
 }

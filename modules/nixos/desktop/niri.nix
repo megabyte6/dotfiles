@@ -22,6 +22,18 @@
       enable = true;
     };
 
+    # Defaults for GTK apps. The other desktops handle these themselves.
+    programs.dconf.profiles.user.databases = [
+      {
+        settings = {
+          # Some GTK apps don't pick up Noctalia's dark mode.
+          "org/gnome/desktop/interface".color-scheme = "prefer-dark";
+          # GTK 3 only. GTK 4 already sorts folders first by default.
+          "org/gtk/settings/file-chooser".sort-directories-first = true;
+        };
+      }
+    ];
+
     # Trash and remote mounts for Nautilus
     services.gvfs.enable = true;
 
