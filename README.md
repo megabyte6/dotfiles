@@ -49,6 +49,7 @@ NixOS configuration, managed as a flake.
         │   └── virtualisation.nix       # Podman, libvirt/virt-manager, distrobox
         ├── hardware/                    # my.hardware.<name>
         │   ├── face-unlock.nix          # Howdy face login + PAM
+        │   ├── fingerprint.nix          # fingerprint reader (fprintd), password-only login
         │   ├── laptop.nix               # power management, lid handling
         │   └── nvidia.nix               # NVIDIA drivers, PRIME offload
         └── profiles/                    # my.profiles.<name>.enable
