@@ -16,6 +16,12 @@
     faceUnlock.enable = true;
   };
 
+  # Howdy tuning for this machine's IR camera.
+  services.howdy.settings.video = {
+    certainty = 3.5;
+    dark_threshold = 80;
+  };
+
   # Disable wakeup from a specific PCI device. The device path is
   # machine-specific. Verify against `cat /proc/acpi/wakeup` and sysfs.
   systemd.services.disableWakeup = {

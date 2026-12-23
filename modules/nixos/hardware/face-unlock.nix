@@ -10,15 +10,8 @@
       howdy = {
         enable = true;
         control = "sufficient";
-        settings = {
-          core.use_cnn = true;
-          # Tuned for the vivobook-pro-15's IR camera. Override per host with
-          # lib.mkForce (upstream already sets these with mkDefault).
-          video = {
-            certainty = 3.5;
-            dark_threshold = 80;
-          };
-        };
+        # Camera tuning (settings.video) is per host, in its hardware.nix.
+        settings.core.use_cnn = true;
       };
 
       linux-enable-ir-emitter.enable = true;
