@@ -33,7 +33,7 @@
     # press Enter with any character typed (the password check fails, then
     # Howdy runs). Putting Howdy first would avoid that but blocks the password
     # prompt until the scan finishes, since PAM runs modules sequentially.
-    security.pam.services.cosmic-greeter = {
+    security.pam.services.cosmic-greeter = lib.mkIf (config.my.desktop.environment == "cosmic") {
       howdy.enable = true;
       rules.auth.howdy.order = config.security.pam.services.cosmic-greeter.rules.auth.unix.order + 100;
     };

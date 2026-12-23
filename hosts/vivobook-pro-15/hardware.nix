@@ -16,6 +16,9 @@
     faceUnlock.enable = true;
   };
 
+  # Use the highest console resolution for the boot menu on this display.
+  boot.loader.systemd-boot.consoleMode = "max";
+
   # Howdy tuning for this machine's IR camera.
   services.howdy.settings.video = {
     certainty = 3.5;
