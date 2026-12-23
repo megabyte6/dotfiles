@@ -33,6 +33,7 @@ NixOS configuration, managed as a flake.
         │   ├── niri.nix                 # niri + Noctalia shell and greeter
         │   ├── gnome.nix                # GNOME + GDM
         │   ├── cosmic.nix               # COSMIC + greeter, taken from nixpkgs-unstable
+        │   ├── plasma.nix               # KDE Plasma + SDDM
         │   ├── apps.nix                 # shared desktop programs
         │   ├── audio.nix                # pipewire
         │   ├── flatpak.nix              # declarative flatpaks (nix-flatpak)
@@ -61,7 +62,7 @@ Every module is imported on every host, but everything outside `core/` does noth
 # hosts/<hostname>/default.nix
 {
   my.profiles.workstation.enable = true; # turns on a desktop and the usual features
-  my.desktop.environment = "cosmic";     # "niri", "gnome", "cosmic", or null for no desktop
+  my.desktop.environment = "cosmic";     # "niri", "gnome", "cosmic", "plasma", or null for no desktop
   my.features.gaming.enable = false;     # override a single profile default
 }
 

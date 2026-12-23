@@ -16,7 +16,8 @@
         nerd-fonts.jetbrains-mono
       ];
       fontconfig.defaultFonts = {
-        monospace = ["JetBrainsMono Nerd Font" "Noto Sans Mono"];
+        # mkBefore: Plasma adds its own monospace font, which would otherwise win.
+        monospace = lib.mkBefore ["JetBrainsMono Nerd Font" "Noto Sans Mono"];
         sansSerif = ["Noto Sans"];
         serif = ["Noto Serif"];
       };

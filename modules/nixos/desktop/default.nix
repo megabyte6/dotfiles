@@ -7,16 +7,17 @@
 in {
   options.my.desktop = {
     environment = lib.mkOption {
-      type = lib.types.nullOr (lib.types.enum ["niri" "gnome" "cosmic"]);
+      type = lib.types.nullOr (lib.types.enum ["cosmic" "plasma" "niri" "gnome"]);
       default = null;
-      example = "gnome";
+      example = "plasma";
       description = ''
         The desktop environment, along with its login greeter. Change this and
         rebuild to swap. `null` means no graphical desktop.
 
+        - `cosmic`: COSMIC with its greeter
+        - `plasma`: KDE Plasma with SDDM
         - `niri`: niri with the Noctalia shell and greeter
         - `gnome`: GNOME with GDM
-        - `cosmic`: COSMIC with its greeter
       '';
     };
 
@@ -38,6 +39,7 @@ in {
     ./gnome.nix
     ./niri.nix
     ./packages.nix
+    ./plasma.nix
   ];
 
   config = lib.mkIf cfg.enable {
