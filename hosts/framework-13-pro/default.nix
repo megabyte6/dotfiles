@@ -7,7 +7,7 @@
   ];
 
   my.profiles.workstation.enable = true;
-  my.desktop.environment = "gnome";
+  my.desktop.environment = "cosmic";
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
