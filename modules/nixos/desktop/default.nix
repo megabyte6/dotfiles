@@ -16,8 +16,8 @@ in {
 
         - `cosmic`: COSMIC with its greeter
         - `plasma`: KDE Plasma with SDDM
-        - `niri`: niri with the Noctalia shell and greeter
         - `gnome`: GNOME with GDM
+        - `niri`: niri with the Noctalia shell and greeter
       '';
     };
 
