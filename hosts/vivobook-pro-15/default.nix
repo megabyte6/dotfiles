@@ -1,4 +1,4 @@
-{...}: {
+{pkgs, ...}: {
   imports = [
     # Machine-specific hardware scan. Copy your existing hardware configuration
     # (/etc/nixos/hardware-configuration.nix) to this directory.
@@ -8,6 +8,12 @@
 
   my.profiles.workstation.enable = true;
   my.desktop.environment = "cosmic";
+
+  environment.systemPackages = [
+    # Panel applet that toggles UPower's battery charge limit. Not in nixpkgs.
+    # Built from unstable to match the rest of COSMIC.
+    (pkgs.unstable.callPackage ../../packages/cosmic-ext-applet-charge-limit.nix {})
+  ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
