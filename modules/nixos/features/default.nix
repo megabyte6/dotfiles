@@ -1,6 +1,5 @@
 {...}: {
   imports = [
-    ./ensc351.nix
     ./gaming.nix
     ./llm.nix
     ./printing.nix

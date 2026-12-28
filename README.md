@@ -43,7 +43,6 @@ NixOS configuration, managed as a flake.
         │   ├── fonts.nix                # fonts and fontconfig defaults
         │   └── packages.nix             # shared desktop packages (editors, terminal, browser)
         ├── features/                    # my.features.<name>.enable
-        │   ├── ensc351.nix              # BeagleY-AI board networking (NAT, NFS)
         │   ├── gaming.nix               # Steam, Proton GE, GameMode
         │   ├── llm.nix                  # llama.cpp server (CUDA build on NVIDIA hosts)
         │   ├── printing.nix             # CUPS + network printer discovery
@@ -81,7 +80,7 @@ Every module is imported on every host, but everything outside `core/` does noth
 
 - **Profiles** (`my.profiles.*`) set groups of options with `lib.mkDefault`, so a host can still turn off any single item with a plain `= false`.
 - **Desktop** (`my.desktop.environment`) selects the desktop and its login greeter. Change it and rebuild to swap. Any non-null value also turns on the shared desktop base (audio, fonts, apps, flatpaks).
-- **Features** (`my.features.*`) are optional software stacks. Some take extra options, e.g. `my.features.ensc351.externalInterface`.
+- **Features** (`my.features.*`) are optional software stacks.
 - **Hardware** (`my.hardware.*`) describes what the machine has. Hand-written hardware config goes in `hardware.nix`. Never edit the generated `hardware-configuration.nix`.
 - **Core** options default to on: `my.autoUpgrade.enable` and `my.user.name`/`my.user.description`.
 
