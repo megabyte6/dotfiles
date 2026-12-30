@@ -29,7 +29,7 @@ NixOS configuration, managed as a flake.
         │   ├── overlays.nix             # unstable channel as pkgs.unstable
         │   ├── packages.nix             # base CLI packages
         │   ├── programs.nix             # fish, git, neovim, direnv, nix-ld, gnupg
-        │   ├── update.nix               # my.autoUpgrade: nightly upgrade from the remote flake
+        │   ├── update.nix               # my.autoUpgrade: daily upgrade from the remote flake
         │   └── users.nix                # my.user: primary user account
         ├── desktop/                     # my.desktop.environment
         │   ├── default.nix              # option definition
@@ -120,7 +120,7 @@ sudo nixos-rebuild switch --flake ~/dotfiles#{hostname}
 
 ## Updating packages
 
-Version bumps are handled by a GitHub Actions workflow daily. `system.autoUpgrade` rebuilds from the remote flake on a schedule. This means that there is little for you to do. If you wish to update manually, use the following commands, replacing `{hostname}` with the hostname of your system:
+Version bumps are handled by a GitHub Actions workflow daily. `system.autoUpgrade` rebuilds from the remote flake once a day while the machine is awake, catching up after sleep if it missed a run. Flatpaks update daily on their own timer. This means that there is little for you to do. If you wish to update manually, use the following commands, replacing `{hostname}` with the hostname of your system:
 
 ```sh
 nix flake update                 # refresh all inputs
