@@ -18,15 +18,10 @@
   # Use the highest console resolution for the boot menu on this display.
   boot.loader.systemd-boot.consoleMode = "max";
 
-  # Disable wakeup from a specific PCI device. The device path is
-  # machine-specific. Verify against `cat /proc/acpi/wakeup` and sysfs.
-  systemd.services.disableWakeup = {
-    description = "Disable unwanted PCI device wakeup";
-    wantedBy = ["multi-user.target"];
-    after = ["local-fs.target"]; # ensure /sys is available
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "/bin/sh -c 'echo disabled > /sys/bus/pci/devices/0000:00:01.0/power/wakeup'";
-    };
-  };
+  # Disable wakeup from the PCIe root port the NVIDIA GPU sits behind (RP12 in
+  # /proc/acpi/wakeup). The address and IDs are machine-specific. Verify with
+  # `cat /sys/bus/pci/devices/0000:00:01.0/power/wakeup`.
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="pci", KERNEL=="0000:00:01.0", ATTR{vendor}=="0x8086", ATTR{device}=="0x7ecc", ATTR{power/wakeup}="disabled"
+  '';
 }
