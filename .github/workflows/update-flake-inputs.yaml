@@ -23,6 +23,8 @@ jobs:
             extra-trusted-public-keys = cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=
 
       - name: Update flake.lock
+        # binaryninja can't be updated automatically because it pins the hash
+        # of the installer zip, which has to be downloaded by hand to match.
         run: |
           cp flake.lock /tmp/flake.lock.old
           nix flake update $(nix flake metadata --json | jq -r '.locks.nodes.root.inputs | keys[] | select(. != "binaryninja")')
