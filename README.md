@@ -105,10 +105,10 @@ To add a host, create `hosts/<hostname>/` with these three files. The flake pick
 
    ```sh
    git add -A
-   nix flake update    # generates flake.lock
+   nix flake update    # generates/updates flake.lock
    ```
 
-   Inputs must be tracked by git for the flake to see them, so `git add -A` before building.
+   Files must be tracked by git for the flake to see them, so `git add -A` before building.
 
 ## Applying changes
 
