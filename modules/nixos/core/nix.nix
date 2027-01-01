@@ -10,11 +10,6 @@
     # newer packages (matching `pkgs.unstable`). `nixpkgs` stays pinned to the
     # system's stable nixpkgs, which NixOS sets up by default.
     registry.unstable.flake = inputs.nixpkgs-unstable;
-
-    # Automatic runs are performed by the upgrade service in update.nix
-    gc = {
-      options = "--delete-older-than 14d";
-    };
   };
 
   nixpkgs.config.allowUnfree = true;

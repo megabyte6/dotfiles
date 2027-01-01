@@ -18,6 +18,10 @@
       runGarbageCollection = true;
     };
 
+    # Keep daily upgrades from filling the disk with old generations. This is
+    # run by `runGarbageCollection` above, so `nix.gc.automatic` isn't needed.
+    nix.gc.options = "--delete-older-than 14d";
+
     # Wait for internet connectivity, since Wi-Fi may still be reconnecting
     # when a missed run starts right after resume
     # systemd.services.nixos-upgrade.preStart = ''
