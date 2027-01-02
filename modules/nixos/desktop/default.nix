@@ -5,9 +5,21 @@
 }: let
   cfg = config.my.desktop;
 in {
+  imports = [
+    ./apps.nix
+    ./audio.nix
+    ./cosmic.nix
+    ./flatpak.nix
+    ./fonts.nix
+    ./gnome.nix
+    ./niri.nix
+    ./plasma.nix
+    ./plymouth.nix
+  ];
+
   options.my.desktop = {
     environment = lib.mkOption {
-      type = lib.types.nullOr (lib.types.enum ["cosmic" "plasma" "niri" "gnome"]);
+      type = lib.types.nullOr (lib.types.enum ["cosmic" "plasma" "gnome" "niri"]);
       default = null;
       example = "plasma";
       description = ''
@@ -29,16 +41,4 @@ in {
       description = "Whether any desktop is selected. Gates the shared base (fonts, audio, apps, flatpaks). Set `environment` instead.";
     };
   };
-
-  imports = [
-    ./apps.nix
-    ./audio.nix
-    ./cosmic.nix
-    ./flatpak.nix
-    ./fonts.nix
-    ./gnome.nix
-    ./niri.nix
-    ./plasma.nix
-    ./plymouth.nix
-  ];
 }
