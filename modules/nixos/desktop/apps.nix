@@ -5,7 +5,7 @@
 # module for the app.
 #
 # Apps tied to one desktop live in that desktop's file, and apps that belong to
-# an optional stack (Steam, Wireshark, ...) live in ../features.
+# an optional stack (games, reverse engineering, ...) live in ../features.
 {
   config,
   lib,
@@ -84,13 +84,7 @@
 
         # Development
         "com.usebruno.Bruno" # Bruno
-        "org.ghidra_sre.Ghidra" # Ghidra
         "org.godotengine.Godot" # Godot
-
-        # Games
-        "net.veloren.airshipper" # Airshipper
-        "com.usebottles.bottles" # Bottles
-        "org.prismlauncher.PrismLauncher" # Prism Launcher
 
         # Utilities
         "org.gnome.Calculator" # Calculator

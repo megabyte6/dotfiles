@@ -43,10 +43,10 @@ NixOS configuration, managed as a flake.
         │   ├── fonts.nix                # fonts and fontconfig defaults
         │   └── plymouth.nix             # graphical boot splash
         ├── features/                    # my.features.<name>.enable
-        │   ├── gaming.nix               # Steam, Proton GE, GameMode
+        │   ├── gaming.nix               # Steam, Proton GE, GameMode, game launchers
         │   ├── llm.nix                  # llama.cpp server (CUDA build on NVIDIA hosts)
         │   ├── printing.nix             # CUPS + network printer discovery
-        │   ├── reverse-engineering.nix  # Binary Ninja, Wireshark
+        │   ├── reverse-engineering.nix  # Binary Ninja, Ghidra, Wireshark
         │   ├── virtualisation.nix       # Podman, libvirt/virt-manager, distrobox
         │   └── vpn.nix                  # NetworkManager plugins for StackSmash + SFU VPNs
         ├── hardware/                    # my.hardware.<name>
@@ -92,7 +92,7 @@ Packages missing from or outdated in stable come from the unstable channel throu
 | --- | --- |
 | GUI app for every desktop | `desktop/apps.nix` |
 | App for one desktop only | that desktop's file, e.g. `desktop/cosmic.nix` |
-| App that is part of an optional stack | `features/<name>.nix` |
+| App that is part of an optional stack | `features/<name>.nix` (flatpaks there need a desktop selected) |
 | CLI or TUI tool | `core/packages.nix`, or `core/programs.nix` if NixOS has a module for it |
 | App for one machine only | `hosts/<hostname>/default.nix` |
 

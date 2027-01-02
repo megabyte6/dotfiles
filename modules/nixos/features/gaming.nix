@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: {
-  options.my.features.gaming.enable = lib.mkEnableOption "Steam, Proton GE and GameMode";
+  options.my.features.gaming.enable = lib.mkEnableOption "Steam, Proton GE, GameMode and game launchers";
 
   config = lib.mkIf config.my.features.gaming.enable {
     programs = {
@@ -25,5 +25,12 @@
       };
       gamemode.enable = true;
     };
+
+    # Only installed when a desktop is selected (see desktop/flatpak.nix).
+    services.flatpak.packages = [
+      "net.veloren.airshipper" # Airshipper
+      "com.usebottles.bottles" # Bottles
+      "org.prismlauncher.PrismLauncher" # Prism Launcher
+    ];
   };
 }

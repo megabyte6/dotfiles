@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: {
-  options.my.features.reverseEngineering.enable = lib.mkEnableOption "reverse-engineering tools (Binary Ninja, Wireshark)";
+  options.my.features.reverseEngineering.enable = lib.mkEnableOption "reverse-engineering tools (Binary Ninja, Ghidra, Wireshark)";
 
   config = lib.mkIf config.my.features.reverseEngineering.enable {
     programs.binary-ninja = {
@@ -17,6 +17,11 @@
     system.extraDependencies = let
       pkg = config.programs.binary-ninja.package;
     in [(pkg.unwrapped or pkg).src];
+
+    # Only installed when a desktop is selected (see desktop/flatpak.nix).
+    services.flatpak.packages = [
+      "org.ghidra_sre.Ghidra" # Ghidra
+    ];
 
     # Installs Wireshark and a capture-capable dumpcap wrapper usable by the
     # 'wireshark' group, so capturing doesn't need root.
