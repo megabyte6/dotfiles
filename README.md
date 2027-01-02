@@ -24,7 +24,7 @@ NixOS configuration, managed as a flake.
         ├── core/                        # always on, every host
         │   ├── boot.nix                 # systemd-boot, plymouth
         │   ├── locale.nix               # timezone + locale
-        │   ├── networking.nix           # NetworkManager, VPN plugins
+        │   ├── networking.nix           # NetworkManager
         │   ├── nix.nix                  # nix settings, gc, `unstable` flake registry entry
         │   ├── overlays.nix             # unstable channel as pkgs.unstable
         │   ├── packages.nix             # base CLI packages
@@ -47,7 +47,8 @@ NixOS configuration, managed as a flake.
         │   ├── llm.nix                  # llama.cpp server (CUDA build on NVIDIA hosts)
         │   ├── printing.nix             # CUPS + network printer discovery
         │   ├── reverse-engineering.nix  # Binary Ninja, Wireshark
-        │   └── virtualisation.nix       # Podman, libvirt/virt-manager, distrobox
+        │   ├── virtualisation.nix       # Podman, libvirt/virt-manager, distrobox
+        │   └── vpn.nix                  # NetworkManager plugins for StackSmash + SFU VPNs
         ├── hardware/                    # my.hardware.<name>
         │   ├── fingerprint.nix          # fingerprint reader (fprintd), password-only login
         │   ├── laptop.nix               # power management, lid handling

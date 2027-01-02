@@ -16,6 +16,7 @@
       printing.enable = lib.mkDefault true;
       reverseEngineering.enable = lib.mkDefault true;
       virtualisation.enable = lib.mkDefault true;
+      vpn.enable = lib.mkDefault true;
     };
 
     hardware.bluetooth.enable = lib.mkDefault true;
