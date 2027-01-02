@@ -38,7 +38,6 @@ in {
     ./fonts.nix
     ./gnome.nix
     ./niri.nix
-    ./packages.nix
     ./plasma.nix
     ./plymouth.nix
   ];

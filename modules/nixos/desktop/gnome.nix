@@ -171,7 +171,7 @@ in {
     '';
 
     environment.gnome.excludePackages = with pkgs; [
-      # Already installed as flatpaks (flatpak.nix), which stay the same across
+      # Already installed as flatpaks (apps.nix), which stay the same across
       # every desktop.
       decibels
       gnome-calculator

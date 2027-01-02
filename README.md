@@ -37,11 +37,10 @@ NixOS configuration, managed as a flake.
         │   ├── gnome.nix                # GNOME + GDM
         │   ├── cosmic.nix               # COSMIC + greeter, taken from nixpkgs-unstable
         │   ├── plasma.nix               # KDE Plasma + SDDM
-        │   ├── apps.nix                 # shared desktop programs
+        │   ├── apps.nix                 # every app shared by all desktops (nixpkgs + flatpaks)
         │   ├── audio.nix                # pipewire
-        │   ├── flatpak.nix              # declarative flatpaks (nix-flatpak)
+        │   ├── flatpak.nix              # flatpak updates and cleanup (nix-flatpak)
         │   ├── fonts.nix                # fonts and fontconfig defaults
-        │   ├── packages.nix             # shared desktop packages (editors, terminal, browser)
         │   └── plymouth.nix             # graphical boot splash
         ├── features/                    # my.features.<name>.enable
         │   ├── gaming.nix               # Steam, Proton GE, GameMode
@@ -87,7 +86,21 @@ Every module is imported on every host, but everything outside `core/` does noth
 
 Packages missing from or outdated in stable come from the unstable channel through `pkgs.unstable.<name>` (or `unstable.<name>` inside `with pkgs;`).
 
-To add a host, create `hosts/<hostname>/` with these three files. The flake picks up the directory automatically and uses its name as the hostname.
+## Adding an app
+
+| What | Where |
+| --- | --- |
+| GUI app for every desktop | `desktop/apps.nix` |
+| App for one desktop only | that desktop's file, e.g. `desktop/cosmic.nix` |
+| App that is part of an optional stack | `features/<name>.nix` |
+| CLI or TUI tool | `core/packages.nix`, or `core/programs.nix` if NixOS has a module for it |
+| App for one machine only | `hosts/<hostname>/default.nix` |
+
+Paths are relative to `modules/nixos/`, except `hosts/`. Flatpaks that aren't declared here are removed on the next rebuild if they are installed system-wide. Per-user installs are left alone.
+
+## Adding a host
+
+Create `hosts/<hostname>/` with `default.nix`, `hardware.nix` and `hardware-configuration.nix`. The flake picks up the directory automatically and uses its name as the hostname.
 
 ## First-time setup
 

@@ -12,7 +12,7 @@
     # which conflicts. Use Plasma's, since it can save passphrases in KWallet.
     programs.ssh.askPassword = "${lib.getBin pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
 
-    # KMail, Kontact and Merkuro. Thunderbird (flatpak.nix) is the mail client.
+    # KMail, Kontact and Merkuro. Thunderbird (apps.nix) is the mail client.
     programs.kde-pim.enable = false;
 
     # Make Ghostty the default terminal. Konsole stays installed because
@@ -29,7 +29,7 @@
     ];
 
     environment.plasma6.excludePackages = with pkgs.kdePackages; [
-      # Already covered by flatpaks (flatpak.nix), which stay the same across
+      # Already covered by flatpaks (apps.nix), which stay the same across
       # every desktop. Ark is kept for Dolphin's compress/extract menus.
       elisa
       gwenview
