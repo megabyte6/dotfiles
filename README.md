@@ -22,7 +22,7 @@ NixOS configuration, managed as a flake.
     └── nixos/
         ├── default.nix                  # imports external modules and every directory below
         ├── core/                        # always on, every host
-        │   ├── boot.nix                 # systemd-boot, plymouth
+        │   ├── boot.nix                 # systemd-boot
         │   ├── locale.nix               # timezone + locale
         │   ├── networking.nix           # NetworkManager
         │   ├── nix.nix                  # nix settings, gc, `unstable` flake registry entry
@@ -41,7 +41,8 @@ NixOS configuration, managed as a flake.
         │   ├── audio.nix                # pipewire
         │   ├── flatpak.nix              # declarative flatpaks (nix-flatpak)
         │   ├── fonts.nix                # fonts and fontconfig defaults
-        │   └── packages.nix             # shared desktop packages (editors, terminal, browser)
+        │   ├── packages.nix             # shared desktop packages (editors, terminal, browser)
+        │   └── plymouth.nix             # graphical boot splash
         ├── features/                    # my.features.<name>.enable
         │   ├── gaming.nix               # Steam, Proton GE, GameMode
         │   ├── llm.nix                  # llama.cpp server (CUDA build on NVIDIA hosts)

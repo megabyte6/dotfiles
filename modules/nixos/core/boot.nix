@@ -8,7 +8,5 @@
 
     # Reduces kernel logging spam, but may hide warnings
     consoleLogLevel = 3;
-    # Hide console output with a nice logo on boot
-    plymouth.enable = true;
   };
 }

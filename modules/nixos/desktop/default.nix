@@ -40,5 +40,6 @@ in {
     ./niri.nix
     ./packages.nix
     ./plasma.nix
+    ./plymouth.nix
   ];
 }
