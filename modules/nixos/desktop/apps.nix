@@ -102,7 +102,6 @@
         "org.gnome.Logs" # Logs
         "org.gnome.World.PikaBackup" # Pika Backup
         "com.protonvpn.www" # Proton VPN
-        "io.github.pwr_solaar.solaar" # Solaar
         "io.github.flattool.Warehouse" # Warehouse
       ];
     })
