@@ -18,7 +18,7 @@
       pkg = config.programs.binary-ninja.package;
     in [(pkg.unwrapped or pkg).src];
 
-    # Only installed when a desktop is selected (see desktop/flatpak.nix).
+    # Only installed when a desktop is selected (see desktop/default.nix).
     services.flatpak.packages = [
       "org.ghidra_sre.Ghidra" # Ghidra
     ];

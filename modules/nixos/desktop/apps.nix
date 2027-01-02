@@ -41,7 +41,7 @@
         wl-clipboard # wl-copy/wl-paste for terminal tools. No desktop ships it.
       ];
 
-      # Flathub. Update and cleanup settings are in flatpak.nix.
+      # Flathub. Update and cleanup settings are in default.nix.
       services.flatpak.packages = [
         # Communication
         "com.ulduzsoft.Birdtray" # Birdtray

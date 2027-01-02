@@ -21,26 +21,19 @@ NixOS configuration, managed as a flake.
     └── nixos/
         ├── default.nix                  # imports external modules and every directory below
         ├── core/                        # always on, every host
-        │   ├── boot.nix                 # systemd-boot
-        │   ├── locale.nix               # timezone + locale
-        │   ├── networking.nix           # NetworkManager
-        │   ├── nix.nix                  # nix settings, gc, `unstable` flake registry entry
-        │   ├── overlays.nix             # unstable channel as pkgs.unstable
+        │   ├── default.nix              # boot loader, NetworkManager, timezone + locale
+        │   ├── nix.nix                  # nix settings, `unstable` as pkgs.unstable and a flake registry entry
         │   ├── packages.nix             # base CLI packages
         │   ├── programs.nix             # fish, git, neovim, direnv, nix-ld, gnupg
         │   ├── update.nix               # my.autoUpgrade: daily upgrade from the remote flake
         │   └── users.nix                # my.user: primary user account
         ├── desktop/                     # my.desktop.environment
-        │   ├── default.nix              # option definition
+        │   ├── default.nix              # option definition, audio, fonts, flatpak settings, boot splash
         │   ├── niri.nix                 # niri + Noctalia shell and greeter
         │   ├── gnome.nix                # GNOME + GDM
         │   ├── cosmic.nix               # COSMIC + greeter, taken from nixpkgs-unstable
         │   ├── plasma.nix               # KDE Plasma + SDDM
-        │   ├── apps.nix                 # every app shared by all desktops (nixpkgs + flatpaks)
-        │   ├── audio.nix                # pipewire
-        │   ├── flatpak.nix              # flatpak updates and cleanup (nix-flatpak)
-        │   ├── fonts.nix                # fonts and fontconfig defaults
-        │   └── plymouth.nix             # graphical boot splash
+        │   └── apps.nix                 # every app shared by all desktops (nixpkgs + flatpaks)
         ├── features/                    # my.features.<name>.enable
         │   ├── gaming.nix               # Steam, Proton GE, GameMode, game launchers
         │   ├── llm.nix                  # llama.cpp server (CUDA build on NVIDIA hosts)

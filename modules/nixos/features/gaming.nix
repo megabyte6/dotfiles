@@ -26,7 +26,7 @@
       gamemode.enable = true;
     };
 
-    # Only installed when a desktop is selected (see desktop/flatpak.nix).
+    # Only installed when a desktop is selected (see desktop/default.nix).
     services.flatpak.packages = [
       "net.veloren.airshipper" # Airshipper
       "com.usebottles.bottles" # Bottles
